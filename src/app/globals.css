@@ -317,6 +317,45 @@
   background-color: #AA8B54;
 }
 
+/* Venues mega-dropdown & flyout submenus (pure CSS :has() hover/focus + click fallback) */
+.venues-dropdown-shell [data-submenu-panel] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-6px);
+  z-index: 50;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+}
+
+.venues-dropdown-shell [data-submenu-panel][data-open="true"],
+.venues-dropdown-shell:has([data-venue-trigger="sapphire"]:hover) [data-submenu-panel="sapphire"],
+.venues-dropdown-shell:has([data-venue-trigger="sapphire"]:focus-within) [data-submenu-panel="sapphire"],
+.venues-dropdown-shell:has([data-venue-trigger="nh-87"]:hover) [data-submenu-panel="nh-87"],
+.venues-dropdown-shell:has([data-venue-trigger="nh-87"]:focus-within) [data-submenu-panel="nh-87"],
+.venues-dropdown-shell:has([data-venue-trigger="concord"]:hover) [data-submenu-panel="concord"],
+.venues-dropdown-shell:has([data-venue-trigger="concord"]:focus-within) [data-submenu-panel="concord"],
+.venues-dropdown-shell:has([data-venue-trigger="executive-room"]:hover) [data-submenu-panel="executive-room"],
+.venues-dropdown-shell:has([data-venue-trigger="executive-room"]:focus-within) [data-submenu-panel="executive-room"],
+.venues-dropdown-shell:has([data-venue-trigger="k2-bar"]:hover) [data-submenu-panel="k2-bar"],
+.venues-dropdown-shell:has([data-venue-trigger="k2-bar"]:focus-within) [data-submenu-panel="k2-bar"],
+.venues-dropdown-shell:has([data-venue-trigger="fern"]:hover) [data-submenu-panel="fern"],
+.venues-dropdown-shell:has([data-venue-trigger="fern"]:focus-within) [data-submenu-panel="fern"],
+.venues-dropdown-shell:has([data-venue-trigger="kumaon-cafe"]:hover) [data-submenu-panel="kumaon-cafe"],
+.venues-dropdown-shell:has([data-venue-trigger="kumaon-cafe"]:focus-within) [data-submenu-panel="kumaon-cafe"],
+.venues-dropdown-shell:has([data-venue-trigger="nh87-pool-lawn"]:hover) [data-submenu-panel="nh87-pool-lawn"],
+.venues-dropdown-shell:has([data-venue-trigger="nh87-pool-lawn"]:focus-within) [data-submenu-panel="nh87-pool-lawn"],
+.venues-dropdown-shell:has([data-venue-trigger="pool-lawn"]:hover) [data-submenu-panel="pool-lawn"],
+.venues-dropdown-shell:has([data-venue-trigger="pool-lawn"]:focus-within) [data-submenu-panel="pool-lawn"],
+.venues-dropdown-shell [data-submenu-panel]:hover,
+.venues-dropdown-shell [data-submenu-panel]:focus-within {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  z-index: 60;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 0s;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

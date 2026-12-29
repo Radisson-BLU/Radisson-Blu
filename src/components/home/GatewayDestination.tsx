@@ -111,17 +111,6 @@ const destinations: ExcursionItem[] = [
     image: "/attractions/nainital.webp",
     typeIcon: "mountain",
   },
-  {
-    id: "pantnagar-garden",
-    name: "Pantnagar Botanical Gardens",
-    category: "Lush Heritage Photoshoot",
-    distance: "14 km",
-    driveTime: "approx. 20 min",
-    description:
-      "Expansive tree-lined boulevards, manicured lawns, and serene green avenues perfect for classic outdoor couple shoots just minutes away.",
-    image: "/RBLU PHOTOS/Hotel outside Pics/Lawn and Pool.jpg",
-    typeIcon: "nature",
-  },
 ];
 
 export function GatewayDestination() {
@@ -189,11 +178,11 @@ export function GatewayDestination() {
         <Reveal direction="up">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
             <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#AA8B54] flex items-center gap-2">
-                <Compass className="w-4 h-4 text-[#AA8B54]" />
+              <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[#AA8B54] flex items-center gap-2.5">
+                <Compass className="w-5 h-5 text-[#AA8B54] shrink-0" />
                 PRE-WEDDING PHOTOSHOOT &amp; PRIME LOCATION
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight text-[#0E0D35]">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight text-[#0E0D35]">
                 A picture-perfect destination for your love story.
               </h2>
               <p className="text-sm sm:text-base text-[#5A5A68] font-light leading-relaxed">
