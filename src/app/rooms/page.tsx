@@ -24,7 +24,8 @@ const ROOM_CATEGORIES = [
   "Superior",
   "Business Class",
   "Executive Suite",
-  "Suite",
+  "Garden Suite",
+  "Premium Suite",
 ] as const;
 
 export default function RoomsPage() {

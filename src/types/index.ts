@@ -42,7 +42,7 @@ export interface RoomItem {
   id: string;
   slug: string;
   name: string;
-  category: "Superior" | "Business Class" | "Executive Suite" | "Suite";
+  category: "Superior" | "Business Class" | "Executive Suite" | "Garden Suite" | "Premium Suite";
   tagline: string;
   description: string;
   fullDescription: string;

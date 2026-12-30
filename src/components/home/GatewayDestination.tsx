@@ -44,29 +44,6 @@ const destinations: ExcursionItem[] = [
     typeIcon: "mountain",
   },
   {
-    id: "kainchi",
-    name: "Kainchi Dham (Neem Karoli Baba Ashram)",
-    category: "Spiritual Hill Sanctuary",
-    distance: "83 km",
-    driveTime: "approx. 2 hr 45 min",
-    description:
-      "World-revered Himalayan ashram of Neem Karoli Baba nestled in a serene pine valley, attracting spiritual seekers, world leaders, and pilgrims worldwide.",
-    image: "/hotel-photos/kainchi-dham.jpg",
-    typeIcon: "spiritual",
-  },
-  {
-    id: "nanakmatta",
-    name: "Gurudwara Nanakmatta Sahib & Dam",
-    category: "Historic Spiritual Pilgrimage",
-    distance: "46 km",
-    driveTime: "approx. 1 hr 10 min",
-    description:
-      "Sacred historic Sikh pilgrimage site associated with Guru Nanak Dev Ji, featuring an expansive serene sarovar, majestic white marble architecture, and nearby reservoir.",
-    image:
-      "https://cdn.tripuntold.com/media/photos/location/2018/10/30/aaff80a9-ca1c-4fd0-bf65-4bc6e8aca3a3.jpg",
-    typeIcon: "spiritual",
-  },
-  {
     id: "bhimtal",
     name: "Bhimtal Lake & Island Sanctuary",
     category: "Scenic Lake & Water Retreat",
@@ -76,6 +53,30 @@ const destinations: ExcursionItem[] = [
       "Picturesque mountain lake featuring an iconic central island aquarium, Victorian masonry dam, tranquil boating waters, and peaceful forested trails.",
     image: "/hotel-photos/bhimtal-lake.jpg",
     typeIcon: "lake",
+  },
+  {
+    id: "hills",
+    name: "Kumaon Hills",
+    category: "Scenic Mountain Backdrop",
+    distance: "60 km",
+    driveTime: "approx. 1 hr 50 min",
+    description:
+      "Rolling emerald ridges, misty pine valleys, and sweeping golden-hour horizons creating a timeless Himalayan backdrop for pre-wedding shoots.",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80",
+    typeIcon: "mountain",
+  },
+  {
+    id: "almora",
+    name: "Almora",
+    category: "Heritage Hill Town",
+    distance: "130 km",
+    driveTime: "approx. 4 hr",
+    description:
+      "Charming cultural town perched along a scenic ridge with panoramic Himalayan views, traditional Kumaoni architecture, and serene cedar trails.",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+    typeIcon: "mountain",
   },
   {
     id: "corbett",
@@ -88,28 +89,6 @@ const destinations: ExcursionItem[] = [
     image:
       "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=80",
     typeIcon: "nature",
-  },
-  {
-    id: "sattal",
-    name: "Sattal (Seven Lakes)",
-    category: "Pre-Wedding Photoshoot Spot",
-    distance: "68 km",
-    driveTime: "approx. 2 hr 10 min",
-    description:
-      "Seven interconnected freshwater lakes framed by dense oak and pine forests—an idyllic, tranquil canvas for romantic pre-wedding portraits.",
-    image: "/hotel-photos/bhimtal-lake.jpg",
-    typeIcon: "lake",
-  },
-  {
-    id: "naukuchiatal",
-    name: "Naukuchiatal (Nine-Cornered Lake)",
-    category: "Scenic Lakeside Backdrop",
-    distance: "71 km",
-    driveTime: "approx. 2 hr 15 min",
-    description:
-      "Misty mountain waters, wooden boat piers, and blooming lotus coves creating timeless golden-hour frames for couples.",
-    image: "/attractions/nainital.webp",
-    typeIcon: "mountain",
   },
 ];
 
@@ -177,15 +156,15 @@ export function GatewayDestination() {
         {/* Section Header */}
         <Reveal direction="up">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[#AA8B54] flex items-center gap-2.5">
-                <Compass className="w-5 h-5 text-[#AA8B54] shrink-0" />
+            <div className="max-w-4xl space-y-3">
+              <span className="text-lg sm:text-xl lg:text-2xl font-semibold uppercase tracking-[0.14em] text-[#AA8B54] flex items-center gap-2.5 md:whitespace-nowrap">
+                <Compass className="w-6 h-6 sm:w-7 sm:h-7 text-[#AA8B54] shrink-0" />
                 PRE-WEDDING PHOTOSHOOT &amp; PRIME LOCATION
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight text-[#0E0D35]">
+              <h2 className="font-serif text-base sm:text-lg lg:text-xl font-normal leading-snug text-[#0E0D35]">
                 A picture-perfect destination for your love story.
               </h2>
-              <p className="text-sm sm:text-base text-[#5A5A68] font-light leading-relaxed">
+              <p className="max-w-2xl text-sm sm:text-base text-[#5A5A68] font-light leading-relaxed">
                 Set against the scenic surroundings of Nainital Road, Rudrapur, Radisson Blu offers an elegant and picturesque setting for pre-wedding photoshoots. With beautiful backdrops, stylish architecture, and a touch of luxury, create timeless memories and capture every special moment of your journey together.
               </p>
             </div>

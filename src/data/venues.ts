@@ -505,12 +505,16 @@ export const venuesData: VenueItem[] = [
       "A lively indoor entertainment hub featuring classic table games, billiards, arcade stations, and engaging activities for guests of all ages.",
     fullDescription:
       "Designed for relaxed afternoons, family bonding, and fun-filled event breaks, the Game Zone at Radisson Blu Hotel Rudrapur brings together indoor recreation and modern comfort. Whether you are winding down after a conference, keeping younger guests entertained during wedding festivities, or challenging friends to a friendly match, the Game Zone offers an inviting space for every age group.",
-    featuredImage:
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80",
+    featuredImage: "/game-zone/game-zone-hero-1.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1577741314755-048d8525d31e?auto=format&fit=crop&w=1600&q=80",
+      "/game-zone/game-zone-hero-2.jpg",
+      "/game-zone/game-zone-1.jpg",
+      "/game-zone/game-zone-2.jpg",
+      "/game-zone/game-zone-3.jpg",
+      "/game-zone/game-zone-4.jpg",
+      "/game-zone/game-zone-5.jpg",
+      "/game-zone/game-zone-6.jpg",
+      "/game-zone/game-zone-7.jpg",
     ],
     specs: {
       capacity: "Up to 40 Guests",
