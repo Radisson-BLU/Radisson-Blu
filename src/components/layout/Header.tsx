@@ -112,6 +112,8 @@ export function Header() {
   const [showBookingNotice, setShowBookingNotice] = useState(false);
   const [venuesDropdownOpen, setVenuesDropdownOpen] = useState(false);
   const [activeSubmenuSlug, setActiveSubmenuSlug] = useState<string | null>(null);
+  const [menuDismissed, setMenuDismissed] = useState(false);
+  const venuesNavRef = useRef<HTMLDivElement | null>(null);
   const submenuTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const visibleVenues = venuesData.filter(
@@ -132,6 +134,20 @@ export function Header() {
     clearSubmenuTimeout();
     setVenuesDropdownOpen(false);
     setActiveSubmenuSlug(null);
+    setMenuDismissed(true);
+    if (venuesNavRef.current) {
+      venuesNavRef.current.setAttribute("data-dismissed", "true");
+    }
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  };
+
+  const resetMenuDismissed = () => {
+    setMenuDismissed(false);
+    if (venuesNavRef.current) {
+      venuesNavRef.current.removeAttribute("data-dismissed");
+    }
   };
 
   useEffect(() => {
@@ -140,9 +156,14 @@ export function Header() {
     };
   }, []);
 
-  // Close dropdowns on route change
+  const prevPathnameRef = useRef(pathname);
+
+  // Close dropdowns on actual route change (not initial mount)
   useEffect(() => {
-    closeVenuesDropdown();
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      closeVenuesDropdown();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
@@ -197,12 +218,22 @@ export function Header() {
                 return (
                   <div
                     key={link.href}
-                    className="relative group py-2"
-                    onMouseEnter={() => setVenuesDropdownOpen(true)}
-                    onMouseLeave={closeVenuesDropdown}
+                    ref={venuesNavRef}
+                    data-dismissed={menuDismissed ? "true" : undefined}
+                    className="relative group venues-nav-group py-2"
+                    onMouseEnter={() => {
+                      if (!menuDismissed) setVenuesDropdownOpen(true);
+                    }}
+                    onMouseLeave={() => {
+                      clearSubmenuTimeout();
+                      setVenuesDropdownOpen(false);
+                      setActiveSubmenuSlug(null);
+                      resetMenuDismissed();
+                    }}
                   >
                     <Link
                       href="/venues"
+                      onClick={closeVenuesDropdown}
                       className={cn(
                         "text-xs xl:text-[13px] uppercase tracking-[0.16em] font-medium transition-colors relative py-1 hover:text-[#C6A568] inline-flex items-center gap-1",
                         isActive ? "text-[#C6A568] font-semibold" : "text-[#2B2B38]"
@@ -211,8 +242,9 @@ export function Header() {
                       <span>{link.label}</span>
                       <ChevronDown
                         className={cn(
-                          "w-3.5 h-3.5 transition-transform duration-200 text-[#C6A568]/80 group-hover:rotate-180",
-                          venuesDropdownOpen && "rotate-180 text-[#C6A568]"
+                          "w-3.5 h-3.5 transition-transform duration-200 text-[#C6A568]/80",
+                          !menuDismissed && "group-hover:rotate-180",
+                          venuesDropdownOpen && !menuDismissed && "rotate-180 text-[#C6A568]"
                         )}
                       />
                       {isActive && (
@@ -223,10 +255,10 @@ export function Header() {
                     {/* Venues Mega Dropdown Menu */}
                     <div
                       className={cn(
-                        "absolute top-full left-1/2 -translate-x-1/2 pt-2.5 sm:pt-3 transition-all duration-200 z-50",
+                        "venues-dropdown-panel absolute top-full left-1/2 -translate-x-1/2 pt-2.5 sm:pt-3 transition-all duration-200 z-50",
                         "group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto",
                         "group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto",
-                        venuesDropdownOpen
+                        venuesDropdownOpen && !menuDismissed
                           ? "opacity-100 visible translate-y-0 pointer-events-auto"
                           : "opacity-0 invisible -translate-y-2 pointer-events-none"
                       )}

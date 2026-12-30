@@ -356,6 +356,15 @@
   transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 0s;
 }
 
+/* Force-hide dropdown & submenus immediately after clicking a link until mouse leaves */
+.venues-nav-group[data-dismissed="true"] .venues-dropdown-panel,
+.venues-nav-group[data-dismissed="true"] [data-submenu-panel] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
