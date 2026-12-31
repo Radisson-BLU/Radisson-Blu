@@ -324,7 +324,7 @@
   pointer-events: none;
   transform: translateX(-6px);
   z-index: 50;
-  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+  transition: opacity 220ms ease 250ms, transform 220ms ease 250ms, visibility 0s linear 470ms;
 }
 
 .venues-dropdown-shell [data-submenu-panel][data-open="true"],

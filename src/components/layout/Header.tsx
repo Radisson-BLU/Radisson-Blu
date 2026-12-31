@@ -424,7 +424,7 @@ export function Header() {
                               data-submenu-panel={venue.slug}
                               data-open={isOpen ? "true" : "false"}
                               className={cn(
-                                "absolute left-full pl-2.5 xl:pl-3.5",
+                                "absolute left-full -ml-5 pl-[30px] xl:pl-[34px]",
                                 alignClass
                               )}
                             >

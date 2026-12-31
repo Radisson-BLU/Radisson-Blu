@@ -73,8 +73,8 @@ export default function GalleryPage() {
       <section className="relative h-[65vh] min-h-[520px] max-h-[720px] flex items-center justify-center overflow-hidden bg-neutral-950">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/hotel-photos/facade-morning.jpg"
-            alt="Radisson Hotel Rudrapur visual portfolio and architecture"
+            src="/gallery-banquet/gallery-hero.jpg"
+            alt="VYAH By Radisson Blu Rudrapur grand banquet hall visual portfolio"
             fill
             priority
             sizes="100vw"
